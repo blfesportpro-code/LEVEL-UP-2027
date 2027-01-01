@@ -1,0 +1,10 @@
+{
+  "name": "LEVEL UP 2027",
+  "short_name": "LEVEL UP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#f7f8fa",
+  "description": "Ton parcours sportif à la maison, à ton rythme.",
+  "icons": []
+}
