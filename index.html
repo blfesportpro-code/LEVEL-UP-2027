@@ -67,8 +67,11 @@ body.dark button{background:var(--accent);color:#10150c}body.dark button.seconda
 
 /* Cohérence et confort de lecture */
 .section-label{margin:42px 2px 12px}.section-label>span{font-size:10px;font-weight:850;letter-spacing:.18em;color:var(--accent)}.section-label h2{font-size:clamp(23px,4vw,30px);margin:7px 0 2px}.section-label p{margin:4px 0}.card>p:first-of-type{margin-top:5px}.grid>.card{margin:0}.grid{margin:16px 0}.field{width:auto;min-width:0}.two .field,textarea.field{width:100%}.historyrow:last-child{border:0}.calday{min-width:0}.card button:focus-visible,.field:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:680px){.section-label{margin-top:32px}.section-label p{font-size:13px}.head>div{min-width:0}.timerTop .head{align-items:flex-start}.timerTop .timer{font-size:37px}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.months{grid-template-columns:1fr}.actions>*{max-width:100%}}
-</style></head><body><main class="wrap">
-<header class="top"><div class="brand">LEVEL UP<span style="color:var(--accent)">.</span></div><div class="year">ÉDITION 2027</div></header>
+
+/* Navigation multipage */
+.mainnav{display:flex;gap:8px;flex-wrap:wrap;margin:-28px 0 34px;padding:10px 0 16px;border-bottom:1px solid var(--line)}.mainnav a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:800;padding:9px 12px;border:1px solid var(--line);border-radius:10px}.mainnav a.active{background:var(--accent);border-color:var(--accent);color:#11170b}.page-intro{margin:0 0 22px}.page-intro h1{font-size:clamp(38px,7vw,62px)}.page-intro p{max-width:620px}@media(max-width:680px){.mainnav{gap:6px;margin-top:-18px;margin-bottom:26px}.mainnav a{font-size:11px;padding:8px 10px}}
+</style></head><body data-page="home"><main class="wrap">
+<header class="top"><div class="brand">LEVEL UP<span style="color:var(--accent)">.</span></div><div class="year">ÉDITION 2027</div></header><nav class="mainnav" aria-label="Navigation principale"><a href="index.html" data-page-link="home">Accueil</a><a href="entrainement.html" data-page-link="training">Entraînement</a><a href="suivi.html" data-page-link="tracking">Suivi</a><a href="espace.html" data-page-link="personal">Mon espace</a><a href="exercices.html" data-page-link="library">Exercices</a><a href="reglages.html" data-page-link="settings">Réglages</a></nav>
 <div class="eyebrow">01 / TON TABLEAU DE BORD</div><h1>Construis ta<br>régularité.</h1><p class="intro">Ton programme à la maison, sans matériel. Trois séances par semaine, des jours de repos et une progression qui respecte ton rythme.</p>
 <section class="card"><div class="head"><div><div class="eyebrow">Progression annuelle</div><div class="big" id="percent">0 %</div></div><div><span class="pill" id="level">Niveau 1 · Départ</span><p id="count" style="margin:5px 0 0">0 / 156 séances</p><small id="levelDetail">Prochain palier : 10 séances.</small></div></div><div class="track"><div class="fill" id="bar"></div></div><small id="remain">Ton parcours commence ici.</small></section>
 <div class="stats"><div class="stat"><strong id="completed">0</strong><span>Séances validées</span></div><div class="stat"><strong id="weekcount">0/3</strong><span>Cette semaine</span></div><div class="stat"><strong id="daysleft">365</strong><span>Jours restants</span></div><div class="stat"><strong id="minutes">0 min</strong><span>Temps enregistré</span></div></div>
@@ -149,5 +152,27 @@ document.getElementById('shareReport').onclick=async()=>{const msg='Mon bilan LE
 document.getElementById('backupNow').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='level-up-2027-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 document.getElementById('reviewButton').onclick=()=>{const n=validDates().length;document.getElementById('yearReview').textContent='Tu as validé '+n+' séance(s) et enregistré '+(data.minutes||0)+' minute(s). '+(n?'Chaque séance compte : continue à ton rythme.':'Ton année commence : la première séance marquera le début de ton suivi.')};
 
+
+/* Navigation entre les pages : les données et le suivi restent communs au navigateur. */
+(function(){
+ const page=document.body.dataset.page||'home';
+ const labels=[...document.querySelectorAll('main.wrap > .section-label')];
+ const nodes=[...document.querySelector('main.wrap').children];
+ const ranges={home:[-1,0],training:[0,1],tracking:[1,2],personal:[2,3],library:[3,4],settings:[4,99]};
+ let current=-1;
+ const visible= new Set();
+ for(const node of nodes){
+   if(node.classList?.contains('section-label')) current++;
+   let show=false;
+   if(node.matches?.('header.top,.mainnav')) show=true;
+   else if(page==='home') show=current===-1 || current===0;
+   else {const [from,to]=ranges[page]||ranges.home;show=current>=from&&current<to;}
+   if(node.tagName==='FOOTER') show=page==='settings';
+   node.hidden=!show;
+ }
+ document.querySelectorAll('[data-page-link]').forEach(a=>{if(a.dataset.pageLink===page)a.classList.add('active');});
+ const titles={home:'Tableau de bord',training:'Ton entraînement',tracking:'Ton suivi',personal:'Mon espace personnel',library:'Bibliothèque d’exercices',settings:'Réglages'};
+ document.title='LEVEL UP 2027 · '+(titles[page]||titles.home);
+})();
 render();
 </script></body></html>
