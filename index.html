@@ -5,6 +5,63 @@
 
 /* Modules LEVEL UP */
 body.dark{--ink:#f2f3f7;--muted:#a3aab6;--line:#343944;--bg:#15171c;--card:#20232a;--accent:#9aa5ff;--soft:#30354f}body.dark .stat,body.dark .day,body.dark .calday,body.dark .month,body.dark .field{background:#252932;color:var(--ink)}body.dark .track{background:#383d48}body.dark button{background:#e8eaff;color:#20233a}body.dark button.secondary{background:#30354f;color:#cbd0ff}body.dark .calday.done{background:#173c2b;color:#8ce0ae}body.dark .calday.missed{background:#4b321b;color:#ffd29a}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.guided-step{font-size:22px;font-weight:800;margin:10px 0}.streak{font-size:28px;font-weight:850;color:var(--accent)}.barline{height:7px;background:#eceef2;border-radius:10px;overflow:hidden;flex:1}.barline i{display:block;height:100%;background:var(--accent)}textarea.field{width:100%;min-height:90px;resize:vertical}@media(max-width:680px){.two{grid-template-columns:1fr}}
+
+/* VISUAL REFRESH — LEVEL UP */
+:root{--ink:#f4f6f8;--muted:#9ba4ad;--line:rgba(255,255,255,.09);--bg:#0b0e11;--card:#14191e;--accent:#c5f467;--soft:rgba(197,244,103,.12);--green:#80d9a5;--orange:#ffc078;color-scheme:dark}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(197,244,103,.09),transparent 30%),radial-gradient(ellipse at 0% 40%,rgba(74,104,255,.07),transparent 32%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:-.01em}
+.wrap{width:min(1120px,calc(100% - 36px));padding:30px 0 76px}
+.top{margin-bottom:54px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;letter-spacing:.2em;color:#fff}.brand span{color:var(--accent)!important}
+.year{font-size:10px;font-weight:800;letter-spacing:.16em;border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#c5cbd0}
+.eyebrow{color:var(--accent);letter-spacing:.2em;font-size:10px}
+h1{font-size:clamp(52px,9vw,92px);font-weight:900;letter-spacing:-.085em;line-height:.91;margin:16px 0 18px;max-width:760px}
+h2{font-size:19px;font-weight:800;letter-spacing:-.045em;color:#f5f7f8}
+p{color:var(--muted)}
+.intro{font-size:16px;max-width:560px;line-height:1.75;margin-bottom:34px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--card);border:1px solid var(--line);border-radius:22px;padding:25px;margin:17px 0;box-shadow:0 16px 50px rgba(0,0,0,.16)}
+.card:first-of-type{background:radial-gradient(ellipse at 100% 0%,rgba(197,244,103,.14),transparent 48%),linear-gradient(145deg,#19221c,#13191a);border-color:rgba(197,244,103,.22)}
+.big{font-size:clamp(42px,7vw,58px);font-weight:900;letter-spacing:-.075em;color:var(--accent)}
+.pill{background:var(--soft);color:var(--accent);border:1px solid rgba(197,244,103,.16);padding:5px 11px;letter-spacing:.02em}
+.track{height:12px;background:#293037;border-radius:30px;margin:20px 0 10px}
+.fill{background:linear-gradient(90deg,#8ecb42,#d7ff7c);border-radius:30px;box-shadow:0 0 18px rgba(197,244,103,.28)}
+.stats{gap:12px;margin:18px 0}
+.stat{background:#12171b;border:1px solid var(--line);border-radius:17px;padding:18px;transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(197,244,103,.35)}
+.stat strong{font-size:30px;letter-spacing:-.06em;color:#f4f6f8}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#89939c;font-weight:750}
+button,.btn{background:var(--accent);color:#10150c;border-radius:11px;padding:12px 17px;font-size:13px;font-weight:850;letter-spacing:-.01em;box-shadow:0 5px 18px rgba(197,244,103,.12);transition:transform .18s,filter .18s}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button.secondary,.btn.secondary{background:#252d32;color:#e5e9e9;border:1px solid var(--line);box-shadow:none}
+button:disabled{box-shadow:none}
+.grid{gap:17px}
+.day{background:#101519;border-color:var(--line);border-radius:12px;padding:12px 3px;color:#dce1e4}
+.day.work{background:rgba(197,244,103,.09);border-color:rgba(197,244,103,.2);color:var(--accent)}
+.day.rest{background:#11161a;color:#818b94}
+.day.today{outline:2px solid var(--accent);outline-offset:2px}
+.exercise{border-color:var(--line);padding:14px 0}
+.exercise b,.exercise>span:first-child{color:#e9edef}
+.exercise a{color:var(--accent)}
+.calendar{gap:5px}
+.calday{background:#101519;border-color:var(--line);border-radius:8px;color:#dfe4e6}
+.calday.done{background:rgba(128,217,165,.16);border-color:rgba(128,217,165,.3);color:#91e6b4}
+.calday.rest{background:#101519;color:#77818a}
+.calday.missed{background:rgba(255,192,120,.12);border-color:rgba(255,192,120,.2);color:#ffc078}
+.calday.today{outline:2px solid var(--accent)}
+.month{background:rgba(0,0,0,.12);border-color:var(--line);border-radius:14px;padding:13px}
+.month h3{color:#e8ecee;text-transform:capitalize}
+.badge{border-color:var(--line)}
+.badge.lock{opacity:.34}
+.timer{font-size:48px;letter-spacing:-.07em;color:var(--accent)}
+.field{background:#0e1317;border-color:#30383e;color:#f3f5f6;border-radius:11px;padding:11px 13px}
+.field:focus{outline:2px solid rgba(197,244,103,.45);border-color:var(--accent)}
+.note{color:#818c94;line-height:1.65}
+.historyrow{border-color:var(--line)}
+.foot{border-top:1px solid var(--line);padding-top:22px;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+body.dark{--ink:#f4f6f8;--muted:#9ba4ad;--line:rgba(255,255,255,.09);--bg:#0b0e11;--card:#14191e;--accent:#c5f467;--soft:rgba(197,244,103,.12);--green:#80d9a5;--orange:#ffc078}
+body.dark .stat,body.dark .day,body.dark .calday,body.dark .month,body.dark .field{background:#101519;color:var(--ink)}
+body.dark button{background:var(--accent);color:#10150c}body.dark button.secondary{background:#252d32;color:#e5e9e9}
+@media(max-width:680px){.wrap{width:min(100% - 26px,1120px);padding-top:19px}.top{margin-bottom:39px}.card{padding:19px;border-radius:18px}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:26px}.week{gap:5px}.day{padding:10px 1px}.months{gap:9px}h1{font-size:clamp(50px,14vw,76px)}}
+@media(prefers-reduced-motion:no-preference){.card{animation:rise .55s both}.card:nth-of-type(2){animation-delay:.05s}.card:nth-of-type(3){animation-delay:.1s}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand">LEVEL UP<span style="color:var(--accent)">.</span></div><div class="year">ÉDITION 2027</div></header>
 <div class="eyebrow">Un pas après l’autre</div><h1>Construis ta<br>régularité.</h1><p class="intro">Ton programme à la maison, sans matériel. Trois séances par semaine, des jours de repos et une progression qui respecte ton rythme.</p>
